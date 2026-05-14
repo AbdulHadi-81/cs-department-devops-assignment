@@ -1,0 +1,18 @@
+name: CD Production
+
+on:
+  workflow_run:
+    workflows: ["CI Production"]
+    types: [completed]
+    branches: ["production"]
+
+jobs:
+  deploy-production:
+    name: Deploy to Render Production
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Trigger Render production deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

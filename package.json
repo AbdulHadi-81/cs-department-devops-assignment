@@ -1,0 +1,17 @@
+{
+  "name": "cs-department-devops-assignment",
+  "version": "1.0.0",
+  "description": "Static university Computer Science department website for DevOps Lab Assignment 3+4.",
+  "private": true,
+  "scripts": {
+    "lint:html": "htmlhint \"*.html\"",
+    "lint:css": "stylelint \"*.css\"",
+    "lint": "npm run lint:html && npm run lint:css",
+    "docker:build": "docker build -t cs-department-site ."
+  },
+  "devDependencies": {
+    "htmlhint": "^1.1.4",
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}

@@ -1,0 +1,18 @@
+name: CD Staging
+
+on:
+  workflow_run:
+    workflows: ["CI Staging"]
+    types: [completed]
+    branches: ["release"]
+
+jobs:
+  deploy-staging:
+    name: Deploy to Render Staging
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Trigger Render staging deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"

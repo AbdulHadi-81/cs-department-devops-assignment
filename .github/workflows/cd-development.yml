@@ -1,0 +1,18 @@
+name: CD Development
+
+on:
+  workflow_run:
+    workflows: ["CI Development"]
+    types: [completed]
+    branches: ["develop"]
+
+jobs:
+  deploy-development:
+    name: Deploy to Render Development
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Trigger Render development deploy
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
